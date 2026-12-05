@@ -1,0 +1,13 @@
+id,nama,kategori,harga,stok,jenis
+D001,Espresso,Kopi,18000,25,Minuman
+D002,Americano,Kopi,22000,30,Minuman
+D003,Caffe Latte,Kopi,28000,20,Minuman
+D004,Caramel Macchiato,Kopi,32000,15,Minuman
+D005,Matcha Latte,Non-Kopi,30000,18,Minuman
+D006,Chocolate Signature,Non-Kopi,27000,20,Minuman
+D007,Lychee Tea,Teh,20000,25,Minuman
+F001,Croissant Butter,Pastry,25000,12,Makanan
+F002,Pain au Chocolat,Pastry,28000,10,Makanan
+F003,Nasi Goreng Cafe,Makanan Berat,38000,15,Makanan
+F004,Chicken Katsu Rice,Makanan Berat,42000,12,Makanan
+F005,French Fries,Snack,20000,30,Makanan
