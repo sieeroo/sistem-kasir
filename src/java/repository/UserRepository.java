@@ -1,5 +1,6 @@
 package repository;
 
+import model.User;
 import util.FileHelper;
 
 import java.io.IOException;
