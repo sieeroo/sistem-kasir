@@ -59,6 +59,27 @@ Pastikan **Git**, **JDK 21**, dan **Apache Maven** sudah terinstal di perangkat.
 git clone https://github.com/sieeroo/sistem-kasir.git
 ```
 
+## Cara Kompilasi, Pengujian, dan Menjalankan Aplikasi
+
+Pastikan terminal berada di direktori utama `sistem-kasir`
+
+**1. Kompilasi & Menjalankan Unit Test**
+```bash
+mvn clean test
+```
+
+**2. Menjalankan Aplikasi JavaFX**
+```bash
+mvn javafx:run
+```
+
+
+**3. Build ke Executable JAR**
+```bash
+mvn clean package
+```
+File `.jar` hasil build akan tersimpan di dalam folder `sistem-kasir/`.
+
 ## Anggota Kelompok 6
 
 * **Rafi Muhammad Farhad** L0125062 - Core OOP, model entitas, dan logika transaksi
