@@ -2,7 +2,6 @@ package model;
 
 import java.util.Locale;
 
-/** Produk makanan dengan pilihan porsi Reguler atau Jumbo. */
 public class Makanan extends Produk {
     public static final String VARIAN_REGULER = "Reguler";
     public static final String VARIAN_JUMBO = "Jumbo";
@@ -13,7 +12,6 @@ public class Makanan extends Produk {
         super(id, nama, hargaDasar, kategori, stok);
     }
 
-    /** Harga satuan makanan berdasarkan porsi yang dipilih. */
     @Override
     public double hitungHargaAkhir(String varian) {
         if (varian == null || varian.isBlank()) {
@@ -34,14 +32,6 @@ public class Makanan extends Produk {
         }
     }
 
-    /**
-    * Memvalidasi catatan khusus makanan.
-    * Catatan yang dipilih pelanggan nantinya disimpan pada ItemPesanan,
-    * bukan pada objek Produk di katalog, agar catatan tiap transaksi tidak saling menimpa.
-    *
-    * @param catatan catatan seperti "tanpa saus" atau "saus dipisah"
-    * @return catatan yang sudah dirapikan; string kosong jika tidak ada catatan
-    */
     public String validasiCatatanKhusus(String catatan) {
         if (catatan == null) {
             return "";

@@ -7,11 +7,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import model.Pesanan;
 
-/**
- * Entry point utama aplikasi desktop JavaFX "BIRU123 — POS Kasir Kafe".
- * Mengelola navigasi seluruh layar, sinkronisasi real-time clock & thread Barista,
- * serta graceful shutdown saat jendela aplikasi ditutup.
- */
 public class MainApp extends Application {
 
     private Stage primaryStage;
@@ -38,7 +33,6 @@ public class MainApp extends Application {
         stage.setScene(mainScene);
         stage.centerOnScreen();
 
-        // Graceful Shutdown: hentikan Timeline jam & ExecutorService Barista dengan bersih
         stage.setOnCloseRequest(event -> {
             disposeActiveViews();
             ctx.shutdown();

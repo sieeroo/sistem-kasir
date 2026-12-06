@@ -16,11 +16,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Halaman Riwayat Transaksi & Laporan Harian (Khusus Admin).
- * Terhubung langsung dengan TransaksiRepository (data/transaksi.csv)
- * lengkap dengan filter tanggal dan tombol Lihat Struk.
- */
 public class RiwayatView extends BorderPane {
 
     private static final DateTimeFormatter FMT_JAM = DateTimeFormatter.ofPattern("dd/MM HH:mm");
@@ -28,7 +23,7 @@ public class RiwayatView extends BorderPane {
     private final AppContext ctx;
     private final Consumer<Pesanan> onOpenReceipt;
 
-    private String activePreset = "Semua"; // Semua | Hari Ini | 7 Hari | Bulan Ini | Tanggal
+    private String activePreset = "Semua";
     private LocalDate pickedDate = null;
 
     private Label totalRevenueLbl;
@@ -54,7 +49,6 @@ public class RiwayatView extends BorderPane {
         body.setPadding(new Insets(18, 24, 20, 24));
         body.setStyle("-fx-background-color: #F4F7FA;");
 
-        // Header + Date Picker & Presets
         HBox topRow = new HBox(10);
         topRow.setAlignment(Pos.CENTER_LEFT);
         Label title = new Label("Riwayat Transaksi & Laporan Harian");
@@ -95,7 +89,6 @@ public class RiwayatView extends BorderPane {
 
         topRow.getChildren().addAll(title, UiComponents.createSpacer(), controls);
 
-        // 3 Kartu Ringkasan Bersih & Faktual (tanpa badge SaaS hype)
         HBox kpiRow = new HBox(16);
         totalRevenueLbl = new Label("Rp 0");
         totalRevenueSubLbl = new Label("Semua periode");
@@ -110,7 +103,6 @@ public class RiwayatView extends BorderPane {
                 buildKpiCard("MENU TERLARIS", topMenuLbl, topMenuSubLbl)
         );
 
-        // Tabel Riwayat Transaksi
         VBox tableCard = new VBox(0);
         tableCard.getStyleClass().add("surface-card");
         VBox.setVgrow(tableCard, Priority.ALWAYS);
@@ -183,7 +175,6 @@ public class RiwayatView extends BorderPane {
             if (keep) filtered.add(p);
         }
 
-        // Terbaru di atas
         Collections.reverse(filtered);
 
         double totalRev = 0.0;
@@ -210,7 +201,6 @@ public class RiwayatView extends BorderPane {
         topMenuLbl.setText(topName);
         topMenuSubLbl.setText(topQty > 0 ? topQty + " porsi terjual sesi ini" : "Data dari katalog aktif");
 
-        // Render rows
         tableRowsBox.getChildren().clear();
         if (filtered.isEmpty()) {
             Label empty = new Label("Belum ada transaksi tersimpan pada periode ini.");

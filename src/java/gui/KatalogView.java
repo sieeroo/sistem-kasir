@@ -16,14 +16,6 @@ import model.StatusPesanan;
 import java.util.*;
 import java.util.function.Consumer;
 
-/**
- * Halaman Utama Katalog Menu (3/4 Kiri) & Keranjang Full-Scroll (1/4 Kanan).
- * - TANPA foto/gambar produk pada kartu katalog (tipografi bersih, badge stok & harga).
- * - Penamaan kategori: Semua, Coffee, Non-Coffee, Pastry & Snack, Main Course, Dessert.
- * - Section Best Seller dinamis di bagian atas.
- * - Panel kanan 1/4 adalah 1 ScrollPane vertikal penuh (Subtotal, PB1, Total, tombol bayar ikut scroll).
- * - Produk sama dengan custom request berbeda dipisah menjadi baris terpisah.
- */
 public class KatalogView extends BorderPane {
 
     private static final String[] CATEGORIES = {
@@ -36,7 +28,7 @@ public class KatalogView extends BorderPane {
     private final Consumer<Pesanan> onOrderCompleted;
 
     private String activeCategory = "Semua";
-    private String activeQuickFilter = "Semua"; // Semua | Best Seller | Menipis
+    private String activeQuickFilter = "Semua";
     private String searchQuery = "";
 
     private VBox sidebarBox;
@@ -59,7 +51,6 @@ public class KatalogView extends BorderPane {
 
         setTop(UiComponents.createGlobalHeader(ctx, "Katalog", onNavigate, onLogoutClick));
 
-        // Split utama: 3/4 Kiri (75%) dan 1/4 Kanan (25%)
         GridPane mainGrid = new GridPane();
         ColumnConstraints colLeft = new ColumnConstraints();
         colLeft.setPercentWidth(75.0);
@@ -80,7 +71,6 @@ public class KatalogView extends BorderPane {
         mainGrid.add(rightCartScroll, 1, 0);
         setCenter(mainGrid);
 
-        // Live listener untuk bar bawah LIVE BARISTA
         antrianListener = this::refreshLiveBaristaBar;
         ctx.addAntrianListener(antrianListener);
 
@@ -97,7 +87,6 @@ public class KatalogView extends BorderPane {
         BorderPane left = new BorderPane();
         left.setStyle("-fx-background-color: #F4F7FA;");
 
-        // 1. Sidebar Kategori di kiri (176px)
         sidebarBox = new VBox(6);
         sidebarBox.getStyleClass().add("sidebar-panel");
         sidebarBox.setPrefWidth(176);
@@ -105,7 +94,6 @@ public class KatalogView extends BorderPane {
         sidebarBox.setPadding(new Insets(16, 10, 16, 10));
         left.setLeft(sidebarBox);
 
-        // 2. Area Katalog (Search + Quick Filters + Scrollable Sections)
         VBox centerWrap = new VBox(0);
         centerWrap.setStyle("-fx-background-color: #F4F7FA;");
 
@@ -149,7 +137,6 @@ public class KatalogView extends BorderPane {
         centerWrap.getChildren().addAll(toolbar, catalogScroll);
         left.setCenter(centerWrap);
 
-        // 3. Bar Tipis Bawah (LIVE BARISTA + Lihat Antrian)
         HBox liveBar = new HBox(12);
         liveBar.getStyleClass().add("live-barista-bar");
         liveBar.setAlignment(Pos.CENTER_LEFT);
@@ -172,9 +159,6 @@ public class KatalogView extends BorderPane {
         return left;
     }
 
-    /**
-     * Panel Kanan 1/4 = SATU kontainer ScrollPane vertikal penuh.
-     */
     private ScrollPane buildRightFullScrollCart() {
         cartScrollContent = new VBox(14);
         cartScrollContent.setPadding(new Insets(16, 14, 24, 14));
@@ -245,7 +229,6 @@ public class KatalogView extends BorderPane {
         Set<String> bestSellerIds = new HashSet<>();
         for (Produk p : bestSellers) bestSellerIds.add(p.getId());
 
-        // Filter produk berdasarkan kategori, search, & quick filter
         List<Produk> filtered = new ArrayList<>();
         for (Produk p : allProduk) {
             String mappedCat = UiComponents.mapCategoryGroup(p.getKategori());
@@ -278,12 +261,10 @@ public class KatalogView extends BorderPane {
             return;
         }
 
-        // Section 1: Best Seller dinamis (tampil di atas saat mode Semua & tidak sedang mencari/filter menipis)
         if ("Semua".equals(activeCategory) && searchQuery.isEmpty() && !"Menipis".equals(activeQuickFilter)) {
             catalogSectionsBox.getChildren().add(buildMenuSection("★ Best Seller", bestSellers, bestSellerIds));
         }
 
-        // Section per kategori
         String[] displayGroups = {"Coffee", "Non-Coffee", "Pastry & Snack", "Main Course", "Dessert"};
         for (String group : displayGroups) {
             List<Produk> inGroup = new ArrayList<>();
@@ -322,9 +303,6 @@ public class KatalogView extends BorderPane {
         return section;
     }
 
-    /**
-     * Kartu Menu Katalog TANPA foto/gambar produk — fokus tipografi bersih, badge stok, dan tombol tambah.
-     */
     private VBox buildMenuCard(Produk produk, boolean isBestSeller) {
         int stok = produk.getStok();
         boolean isOut = stok <= 0;
@@ -339,7 +317,6 @@ public class KatalogView extends BorderPane {
         }
         card.setMaxWidth(Double.MAX_VALUE);
 
-        // Top row: Kategori tag + Status Badge
         HBox topRow = new HBox(6);
         topRow.setAlignment(Pos.CENTER_LEFT);
 
@@ -360,7 +337,6 @@ public class KatalogView extends BorderPane {
 
         topRow.getChildren().addAll(catLbl, UiComponents.createSpacer(), statusBadge);
 
-        // Nama Menu & ID
         VBox titleArea = new VBox(2);
         Label nameLbl = new Label(produk.getNama());
         nameLbl.getStyleClass().add("card-title");
@@ -370,7 +346,6 @@ public class KatalogView extends BorderPane {
         idLbl.getStyleClass().add("caption-micro");
         titleArea.getChildren().addAll(nameLbl, idLbl);
 
-        // Footer: Harga + Stok di kiri, tombol (+) di kanan
         HBox foot = new HBox(8);
         foot.setAlignment(Pos.BOTTOM_LEFT);
 
@@ -415,10 +390,6 @@ public class KatalogView extends BorderPane {
         return card;
     }
 
-    /**
-     * Aturan Keranjang: Produk sama dengan custom request berbeda (varian atau catatan)
-     * WAJIB dipisah jadi baris tersendiri, hanya digabung jika produk + varian + catatan persis sama.
-     */
     private void addItemToCartSeparatingCustom(ItemPesanan newItem) {
         List<ItemPesanan> cart = ctx.getKeranjang();
         for (int i = 0; i < cart.size(); i++) {
@@ -452,7 +423,6 @@ public class KatalogView extends BorderPane {
         cartScrollContent.getChildren().clear();
         List<ItemPesanan> cart = ctx.getKeranjang();
 
-        // 1. Header Keranjang
         HBox head = new HBox(8);
         head.setAlignment(Pos.CENTER_LEFT);
         Label title = new Label("Keranjang");
@@ -469,7 +439,6 @@ public class KatalogView extends BorderPane {
         head.getChildren().addAll(title, countPill, UiComponents.createSpacer(), clearBtn);
         cartScrollContent.getChildren().add(head);
 
-        // 2. Input Nama Customer
         VBox custBox = new VBox(5);
         Label custLbl = new Label("Nama Customer");
         custLbl.getStyleClass().add("label-small");
@@ -481,7 +450,6 @@ public class KatalogView extends BorderPane {
         custBox.getChildren().addAll(custLbl, custField);
         cartScrollContent.getChildren().add(custBox);
 
-        // 3. Daftar Produk di Keranjang ATAU Empty State
         if (cart.isEmpty()) {
             VBox emptyBox = new VBox(8);
             emptyBox.setAlignment(Pos.CENTER);
@@ -507,7 +475,6 @@ public class KatalogView extends BorderPane {
             }
         }
 
-        // 4. Toggle Dine In / Takeaway
         VBox tipeBox = new VBox(5);
         Label tipeLbl = new Label("Tipe Pesanan");
         tipeLbl.getStyleClass().add("label-small");
@@ -533,7 +500,6 @@ public class KatalogView extends BorderPane {
         tipeBox.getChildren().addAll(tipeLbl, toggleWrap);
         cartScrollContent.getChildren().add(tipeBox);
 
-        // 5. Subtotal, Tax (PB1 10%), Total
         double subtotal = 0.0;
         for (ItemPesanan it : cart) subtotal += it.getSubtotal();
         double pb1 = Math.round(subtotal * 0.10 * 100.0) / 100.0;
@@ -548,7 +514,6 @@ public class KatalogView extends BorderPane {
         );
         cartScrollContent.getChildren().add(sumBox);
 
-        // 6. Tombol Utama "Proses Order & Bayar"
         Button payBtn = new Button("Proses Order & Bayar");
         payBtn.getStyleClass().add("btn-primary");
         payBtn.setMaxWidth(Double.MAX_VALUE);

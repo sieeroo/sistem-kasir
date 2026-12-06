@@ -4,32 +4,15 @@ import exception.UangKurangException;
 
 import java.util.Locale;
 
-/**
-* Implementasi pembayaran secara tunai.
-*
-* Memvalidasi kecukupan uang dan menghitung kembalian.
-*/
 public class Tunai implements Pembayaran {
     private double kembalian;
 
-    /**
-     * Constructor Tunai.
-     */
     public Tunai() {
         this.kembalian = 0.0;
     }
 
-    /**
-    * Memproses pembayaran tunai.
-    *
-    * @param total total tagihan
-    * @param uang uang yang diberikan pelanggan
-    * @return true jika pembayaran berhasil
-    * @throws UangKurangException jika uang kurang
-    */
     @Override
     public boolean bayar(double total, double uang) throws UangKurangException {
-        // Reset kembalian sebelum memproses transaksi baru.
         this.kembalian = 0.0;
 
         if (!Double.isFinite(total) || total < 0) {
@@ -57,7 +40,6 @@ public class Tunai implements Pembayaran {
             );
         }
 
-        // Menghitung kembalian setelah pembayaran berhasil.
         this.kembalian = Math.round(
             (uang - total) * 100.0
         ) / 100.0;
@@ -65,16 +47,10 @@ public class Tunai implements Pembayaran {
         return true;
     }
 
-    /**
-    * Mengambil nominal kembalian.
-    */
     public double getKembalian() {
         return kembalian;
     }
 
-    /**
-    * Nama metode pembayaran.
-    */
     @Override
     public String getNama() {
         return "Tunai";

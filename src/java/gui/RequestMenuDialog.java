@@ -23,12 +23,6 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Modal Pop-up Kustomisasi Menu (Minuman & Makanan).
- * - Minuman: Ukuran (Regular / Large +Rp5.000 sesuai Minuman.java), Tipe/Es, Gula, Catatan.
- * - Makanan: Porsi (Reguler / Jumbo +Rp8.000 sesuai Makanan.java), Saus, Pedas, Hangatkan (Pastry), Catatan.
- * - Custom request tambahan digabung rapi ke field catatan ItemPesanan tanpa mengubah backend.
- */
 public final class RequestMenuDialog {
 
     private RequestMenuDialog() {}
@@ -56,7 +50,6 @@ public final class RequestMenuDialog {
         card.setPrefWidth(540);
         card.setMaxWidth(540);
 
-        // Header
         HBox header = new HBox(12);
         header.getStyleClass().add("modal-header");
         header.setAlignment(Pos.CENTER_LEFT);
@@ -76,7 +69,6 @@ public final class RequestMenuDialog {
 
         header.getChildren().addAll(titleStack, UiComponents.createSpacer(), closeBtn);
 
-        // Body
         VBox body = new VBox(15);
         body.setPadding(new Insets(18, 22, 18, 22));
 
@@ -92,7 +84,6 @@ public final class RequestMenuDialog {
         warmCheck.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0F172A;");
 
         if (isMinuman) {
-            // 1. Ukuran (sesuai Minuman.java: Regular / Large +5000)
             body.getChildren().add(createOptionGroup(
                     "1. Pilih Ukuran",
                     new String[][]{
@@ -103,7 +94,6 @@ public final class RequestMenuDialog {
                     refreshPrice
             ));
 
-            // 2. Tipe & Level Es
             body.getChildren().add(createOptionGroup(
                     "2. Tipe Penyajian & Es",
                     new String[][]{
@@ -115,7 +105,6 @@ public final class RequestMenuDialog {
                     null
             ));
 
-            // 3. Level Gula
             body.getChildren().add(createOptionGroup(
                     "3. Level Gula",
                     new String[][]{
@@ -127,7 +116,6 @@ public final class RequestMenuDialog {
                     null
             ));
         } else {
-            // 1. Porsi (sesuai Makanan.java: Reguler / Jumbo +8000)
             body.getChildren().add(createOptionGroup(
                     "1. Pilihan Porsi",
                     new String[][]{
@@ -150,7 +138,6 @@ public final class RequestMenuDialog {
                 warmCheck.setSelected(true);
                 body.getChildren().add(warmBox);
             } else {
-                // Saus & Pedas untuk makanan berat / snack
                 body.getChildren().add(createOptionGroup(
                         "2. Pilihan Saus",
                         new String[][]{
@@ -176,7 +163,6 @@ public final class RequestMenuDialog {
             }
         }
 
-        // Catatan tambahan
         VBox noteGroup = new VBox(5);
         Label noteLbl = new Label("Catatan Tambahan (Opsional)");
         noteLbl.getStyleClass().add("label-small");
@@ -186,14 +172,12 @@ public final class RequestMenuDialog {
         noteGroup.getChildren().addAll(noteLbl, noteField);
         body.getChildren().add(noteGroup);
 
-        // Error inline jika batas stok atau karakter terlampaui
         Label errLbl = new Label();
         errLbl.getStyleClass().add("error-text");
         errLbl.setVisible(false);
         errLbl.setManaged(false);
         body.getChildren().add(errLbl);
 
-        // Footer: Total Preview + Qty Stepper + Tambah ke Keranjang
         HBox footer = new HBox(14);
         footer.getStyleClass().add("modal-footer");
         footer.setAlignment(Pos.CENTER_LEFT);

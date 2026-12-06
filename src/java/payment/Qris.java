@@ -2,23 +2,9 @@ package payment;
 
 import exception.UangKurangException;
 
-/**
-* Implementasi pembayaran menggunakan QRIS.
-*
-* Pembayaran QRIS disimulasikan berhasil apabila nominal yang dibayarkan sama dengan total tagihan.
-* Metode ini tidak menghasilkan kembalian.
-*/
 public class Qris implements Pembayaran {
     private static final double KEMBALIAN = 0.0;
 
-    /**
-    * Memproses pembayaran QRIS.
-    *
-    * @param total total tagihan pelanggan
-    * @param uang nominal pembayaran QRIS
-    * @return true jika pembayaran berhasil
-    * @throws UangKurangException jika pembayaran kurang
-    */
     @Override
     public boolean bayar(double total, double uang) throws UangKurangException {
         if (!Double.isFinite(total) || total < 0) {
@@ -33,7 +19,6 @@ public class Qris implements Pembayaran {
             );
         }
 
-        // Membandingkan nominal hingga dua angka desimal.
         long totalSen = Math.round(total * 100.0);
         long uangSen = Math.round(uang * 100.0);
 
@@ -53,16 +38,10 @@ public class Qris implements Pembayaran {
         return true;
     }
 
-    /**
-    * QRIS tidak menghasilkan kembalian.
-    */
     public double getKembalian() {
         return KEMBALIAN;
     }
 
-    /**
-    * Nama metode pembayaran.
-    */
     @Override
     public String getNama() {
         return "QRIS";

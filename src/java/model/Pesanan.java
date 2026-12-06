@@ -5,11 +5,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
-* Menyimpan seluruh informasi transaksi pelanggan.
-*
-* Satu Pesanan dapat memiliki banyak ItemPesanan.
-*/
 public class Pesanan {
     private final String id;
     private final String namaKasir;
@@ -23,12 +18,8 @@ public class Pesanan {
     private final double uangDibayar;
     private final double kembalian;
 
-    // Diperbarui oleh thread Barista.
     private volatile StatusPesanan status;
 
-    /**
-    * Constructor utama dengan informasi pembayaran lengkap.
-    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -68,8 +59,6 @@ public class Pesanan {
 
         this.waktu = waktu;
 
-        // Salinan defensif agar daftar item tidak dapat
-        // diubah secara langsung dari luar objek Pesanan.
         this.items = Collections.unmodifiableList(
             new ArrayList<>(items)
         );
@@ -98,13 +87,9 @@ public class Pesanan {
             kembalian, "Kembalian"
         );
 
-        // Status awal setiap transaksi.
         this.status = StatusPesanan.MENUNGGU;
     }
 
-    /**
-    * Constructor alternatif dengan waktu otomatis dan pembayaran dianggap pas.
-    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -129,9 +114,6 @@ public class Pesanan {
         );
     }
 
-    /**
-    * Constructor alternatif dengan waktu yang ditentukan.
-    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -157,11 +139,6 @@ public class Pesanan {
         );
     }
 
-    /**
-    * Constructor khusus untuk memuat riwayat transaksi dari TransaksiRepository.
-    *
-    * Status pesanan diperoleh dari data CSV.
-    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -256,10 +233,6 @@ public class Pesanan {
         return status;
     }
 
-    /**
-    * Mengubah status pesanan.
-    * Dipanggil oleh Barista saat memproses antrian.
-    */
     public void setStatus(StatusPesanan status) {
         if (status == null) {
             throw new IllegalArgumentException(

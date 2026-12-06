@@ -16,10 +16,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Halaman Antrian Pesanan Real-Time (terhubung langsung ke AntrianService & Barista threads).
- * Seluruh pembaruan dari thread Barista dikirim lewat Platform.runLater() di AppContext.
- */
 public class AntrianView extends BorderPane {
 
     private static final DateTimeFormatter FMT_JAM = DateTimeFormatter.ofPattern("HH:mm 'WIB'");
@@ -48,7 +44,6 @@ public class AntrianView extends BorderPane {
         body.setPadding(new Insets(16, 22, 18, 22));
         body.setStyle("-fx-background-color: #F4F7FA;");
 
-        // Page Header Row
         HBox headRow = new HBox(10);
         headRow.setAlignment(Pos.CENTER_LEFT);
         Label title = new Label("Antrian Pesanan");
@@ -62,10 +57,8 @@ public class AntrianView extends BorderPane {
 
         headRow.getChildren().addAll(title, UiComponents.createSpacer(), badges);
 
-        // Barista Status Row (2 Barista aktif sesuai AntrianService)
         baristaCardsRow = new HBox(16);
 
-        // 3-Column Kanban Board: MENUNGGU | DIPROSES | SELESAI
         GridPane board = new GridPane();
         board.setHgap(16);
         VBox.setVgrow(board, Priority.ALWAYS);
@@ -138,7 +131,6 @@ public class AntrianView extends BorderPane {
             else if (p.getStatus() == StatusPesanan.DIPROSES) processing.add(p);
             else done.add(p);
         }
-        // Tampilkan yang paling baru selesai di paling atas
         Collections.reverse(done);
 
         badgeWaitLbl.setText(waiting.size() + " Menunggu");
@@ -149,7 +141,6 @@ public class AntrianView extends BorderPane {
         cntProcLbl.setText(String.valueOf(processing.size()));
         cntDoneLbl.setText(String.valueOf(done.size()));
 
-        // Update 2 Kartu Barista (sesuai pool 2 Barista di AntrianService)
         baristaCardsRow.getChildren().clear();
         String[] baristaNames = {"Barista 1 - Raka", "Barista 2 - Sinta"};
         for (int i = 0; i < baristaNames.length; i++) {

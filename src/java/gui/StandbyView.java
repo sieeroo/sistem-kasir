@@ -8,9 +8,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-/**
- * Halaman Awal (Standby Monitor Kasir) dengan jam & tanggal real-time.
- */
 public class StandbyView extends BorderPane {
 
     public StandbyView(AppContext ctx, Runnable onStartShift) {
@@ -32,7 +29,6 @@ public class StandbyView extends BorderPane {
         tagline.getStyleClass().add("caption-micro");
         tagline.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #64748B;");
 
-        // Jam & Tanggal Besar Real-Time
         VBox clockBox = new VBox(6);
         clockBox.getStyleClass().add("clock-box");
         clockBox.setAlignment(Pos.CENTER);

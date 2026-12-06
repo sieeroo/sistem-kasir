@@ -13,13 +13,6 @@ import model.User;
 
 import java.util.function.Consumer;
 
-/**
- * Halaman Login Kasir & Admin.
- * - Validasi langsung ke UserRepository (data/users.csv)
- * - Auto-deteksi role (Kasir vs Admin), TANPA tombol dummy Figma
- * - Fitur Show/Hide Password (ikon mata) tersinkronisasi penuh
- * - Menampilkan banner error merah otomatis jika username/password salah
- */
 public class LoginView extends BorderPane {
 
     private boolean passwordVisible = false;
@@ -47,7 +40,6 @@ public class LoginView extends BorderPane {
         VBox form = new VBox(14);
         form.setMaxWidth(Double.MAX_VALUE);
 
-        // Username field
         VBox userGroup = new VBox(5);
         Label userLbl = new Label("Username");
         userLbl.getStyleClass().add("label-small");
@@ -57,7 +49,6 @@ public class LoginView extends BorderPane {
         userField.setPrefHeight(44);
         userGroup.getChildren().addAll(userLbl, userField);
 
-        // Password field + Eye Toggle (synchronized PasswordField & TextField)
         VBox passGroup = new VBox(5);
         Label passLbl = new Label("Password");
         passLbl.getStyleClass().add("label-small");
@@ -76,7 +67,6 @@ public class LoginView extends BorderPane {
         visiblePassField.setVisible(false);
         visiblePassField.setManaged(false);
 
-        // Sinkronisasi dua arah
         hiddenPassField.textProperty().bindBidirectional(visiblePassField.textProperty());
 
         Button eyeBtn = new Button();
@@ -104,7 +94,6 @@ public class LoginView extends BorderPane {
         StackPane.setMargin(eyeBtn, new Insets(0, 8, 0, 0));
         passGroup.getChildren().addAll(passLbl, passStack);
 
-        // Banner Error Otomatis (hidden by default)
         HBox errorBanner = new HBox(8);
         errorBanner.getStyleClass().add("error-banner");
         errorBanner.setAlignment(Pos.CENTER_LEFT);
@@ -125,7 +114,6 @@ public class LoginView extends BorderPane {
         userField.textProperty().addListener((obs, o, n) -> clearError.run());
         hiddenPassField.textProperty().addListener((obs, o, n) -> clearError.run());
 
-        // Action row: Ada Kendala + Tombol Masuk
         HBox actionRow = new HBox(12);
         actionRow.setAlignment(Pos.CENTER_LEFT);
 
@@ -181,7 +169,6 @@ public class LoginView extends BorderPane {
 
         actionRow.getChildren().addAll(helpRow, UiComponents.createSpacer(), loginBtn);
 
-        // Footer timestamp real-time + Kembali Standby
         HBox footerRow = new HBox(10);
         footerRow.setAlignment(Pos.CENTER_LEFT);
         footerRow.setPadding(new Insets(10, 0, 0, 0));

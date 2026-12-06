@@ -1,10 +1,5 @@
 package model;
 
-/**
-* Merepresentasikan satu baris item dalam keranjang pesanan.
-*
-* Setiap item memiliki produk, varian, jumlah, catatan, harga satuan, dan subtotal.
-*/
 public class ItemPesanan {
     private final Produk produk;
     private final String varian;
@@ -13,14 +8,6 @@ public class ItemPesanan {
     private final double hargaSatuan;
     private final double subtotal;
 
-    /**
-    * Constructor utama ItemPesanan.
-    *
-    * @param produk produk yang dipilih
-    * @param varian ukuran atau porsi produk
-    * @param jumlah jumlah produk yang dipesan
-    * @param catatan catatan khusus pelanggan
-    */
     public ItemPesanan(Produk produk, String varian, int jumlah, String catatan) {
         if (produk == null) {
             throw new IllegalArgumentException(
@@ -44,7 +31,6 @@ public class ItemPesanan {
         this.varian = varian.trim();
         this.jumlah = jumlah;
 
-        // Validasi catatan khusus untuk makanan.
         if (produk instanceof Makanan) {
             this.catatan =
                 ((Makanan) produk).validasiCatatanKhusus(catatan);
@@ -52,19 +38,14 @@ public class ItemPesanan {
             this.catatan = validasiCatatan(catatan);
         }
 
-        // Polymorphism: harga dihitung sesuai jenis produk.
         this.hargaSatuan =
             produk.hitungHargaAkhir(this.varian);
 
-        // Menghitung subtotal satu baris keranjang.
         this.subtotal = pembulatan(
             this.hargaSatuan * this.jumlah
         );
     }
 
-    /**
-    * Constructor alternatif tanpa catatan khusus.
-    */
     public ItemPesanan(Produk produk, String varian, int jumlah) {
         this(produk, varian, jumlah, "");
     }
@@ -81,9 +62,6 @@ public class ItemPesanan {
         return jumlah;
     }
 
-    /**
-    * Alias untuk mendukung penggunaan istilah qty.
-    */
     public int getQty() {
         return jumlah;
     }
@@ -100,9 +78,6 @@ public class ItemPesanan {
         return subtotal;
     }
 
-    /**
-    * Validasi catatan umum.
-    */
     private String validasiCatatan(String catatan) {
         if (catatan == null) {
             return "";
@@ -120,9 +95,6 @@ public class ItemPesanan {
         return hasil;
     }
 
-    /**
-    * Membulatkan nominal sampai dua angka desimal.
-    */
     private static double pembulatan(double nilai) {
         return Math.round(nilai * 100.0) / 100.0;
     }

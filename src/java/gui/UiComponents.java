@@ -21,9 +21,6 @@ import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-/**
- * Komponen visual reusable Pure JavaFX sesuai identitas visual BIRU123 di Figma.
- */
 public final class UiComponents {
 
     private static final NumberFormat RUPIAH_FMT;
@@ -39,11 +36,6 @@ public final class UiComponents {
         return "Rp " + RUPIAH_FMT.format(Math.round(amount));
     }
 
-    /**
-     * Memetakan nama kategori di menu.csv (Bahasa Indonesia / Inggris)
-     * ke 5 grup kategori utama pada UI Figma:
-     * Coffee, Non-Coffee, Pastry & Snack, Main Course, Dessert.
-     */
     public static String mapCategoryGroup(String rawCategory) {
         if (rawCategory == null || rawCategory.isBlank()) return "Pastry & Snack";
         String c = rawCategory.trim().toLowerCase(Locale.ROOT);
@@ -67,9 +59,6 @@ public final class UiComponents {
         return "Pastry & Snack";
     }
 
-    /**
-     * Logo BIRU123: badge Ocean Blue dengan monogram B + wordmark bold.
-     */
     public static HBox createBrandLogo(boolean large) {
         HBox box = new HBox(large ? 12 : 10);
         box.setAlignment(Pos.CENTER_LEFT);
@@ -98,9 +87,6 @@ public final class UiComponents {
         return box;
     }
 
-    /**
-     * Aksen khas 3 garis miring Ocean Blue di kanan atas header.
-     */
     public static Pane createDiagonalStripes(double height) {
         Pane pane = new Pane();
         pane.setMinSize(96, height);
@@ -121,11 +107,6 @@ public final class UiComponents {
         return pane;
     }
 
-    /**
-     * Latar belakang ombak biru-putih khas BIRU123.
-     * Memuat gambar transparan /wave-bg.png di src/resources/wave-bg.png,
-     * dengan fallback otomatis ke ombak vektor jika file tidak ditemukan.
-     */
     public static StackPane createOceanWaveBackdrop() {
         StackPane bg = new StackPane();
         bg.getStyleClass().add("ocean-backdrop");
@@ -146,21 +127,18 @@ public final class UiComponents {
         Pane waveLayer = new Pane();
         waveLayer.setMouseTransparent(true);
 
-        // Gelombang belakang (biru tua lembut)
         SVGPath waveBack = new SVGPath();
         waveBack.setContent(
                 "M 0 540 C 180 430 340 610 540 520 C 760 420 960 590 1280 470 L 1280 860 L 0 860 Z"
         );
         waveBack.setFill(Color.web("#2B6590"));
 
-        // Gelombang tengah (biru laut dalam)
         SVGPath waveMid = new SVGPath();
         waveMid.setContent(
                 "M 0 600 C 210 500 420 690 660 580 C 900 470 1090 640 1280 540 L 1280 860 L 0 860 Z"
         );
         waveMid.setFill(Color.web("#1D517A"));
 
-        // Aksen buih putih (seafoam)
         SVGPath foamLeft = new SVGPath();
         foamLeft.setContent(
                 "M 0 650 C 160 570 310 700 500 635 C 670 575 820 705 1030 630 C 1140 590 1220 620 1280 605 L 1280 860 L 0 860 Z"
@@ -186,12 +164,6 @@ public final class UiComponents {
         return bg;
     }
 
-    /**
-     * Header Global untuk semua halaman setelah login.
-     * - Mode Kasir: Katalog, Antrian
-     * - Mode Admin: Katalog, Antrian, Kelola Menu, Riwayat
-     * - Jam & tanggal real-time via AppContext Timeline.
-     */
     public static HBox createGlobalHeader(
             AppContext ctx,
             String activeTab,
@@ -210,10 +182,8 @@ public final class UiComponents {
         content.setPadding(new Insets(0, 12, 0, 20));
         HBox.setHgrow(content, Priority.ALWAYS);
 
-        // 1. Brand Logo
         HBox logo = createBrandLogo(false);
 
-        // 2. Navigasi Tengah (otomatis berdasarkan Role Kasir vs Admin)
         HBox nav = new HBox(6);
         nav.setAlignment(Pos.CENTER_LEFT);
         String[] tabs = ctx.isAdmin()
@@ -237,7 +207,6 @@ public final class UiComponents {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        // 3. Kanan: Tanggal & Jam real-time + User Badge + Tombol Keluar
         VBox clockBox = new VBox(0);
         clockBox.setAlignment(Pos.CENTER_RIGHT);
         Label dateLbl = new Label();
@@ -273,15 +242,11 @@ public final class UiComponents {
 
         content.getChildren().addAll(logo, nav, spacer, clockBox, userBadge, logoutBtn);
 
-        // 4. Aksen 3 garis miring kanan atas
         Pane stripes = createDiagonalStripes(64);
         header.getChildren().addAll(content, stripes);
         return header;
     }
 
-    /**
-     * Header sederhana untuk Standby & Login.
-     */
     public static HBox createAuthHeader(String statusText) {
         HBox header = new HBox();
         header.getStyleClass().add("global-header");
@@ -304,9 +269,6 @@ public final class UiComponents {
         return header;
     }
 
-    /**
-     * Pop-up konfirmasi Akhiri Shift / Logout.
-     */
     public static void showLogoutDialog(Stage owner, AppContext ctx, Runnable onConfirmLogout) {
         Stage dialog = new Stage(StageStyle.TRANSPARENT);
         dialog.initOwner(owner);
@@ -316,7 +278,6 @@ public final class UiComponents {
         card.getStyleClass().add("modal-card");
         card.setPrefWidth(430);
 
-        // Header
         HBox hdr = new HBox();
         hdr.getStyleClass().add("modal-header");
         hdr.setAlignment(Pos.CENTER_LEFT);
@@ -328,7 +289,6 @@ public final class UiComponents {
         titleBox.getChildren().addAll(title, sub);
         hdr.getChildren().add(titleBox);
 
-        // Body
         VBox body = new VBox(16);
         body.setPadding(new Insets(20, 22, 20, 22));
 
@@ -377,9 +337,6 @@ public final class UiComponents {
         dialog.showAndWait();
     }
 
-    /**
-     * Helper badge teks bersih tanpa dot.
-     */
     public static Label createBadge(String text, String styleClass) {
         Label l = new Label(text);
         l.getStyleClass().add(styleClass);

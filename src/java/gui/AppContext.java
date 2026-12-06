@@ -21,10 +21,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 
-/**
- * Konteks terpusat layer GUI yang menghubungkan seluruh halaman UI
- * dengan backend repository & service tanpa mengubah kode backend.
- */
 public class AppContext {
 
     public static final Locale LOCALE_ID = Locale.forLanguageTag("id-ID");
@@ -49,16 +45,12 @@ public class AppContext {
     private String draftNamaCustomer = "";
     private String draftTipePesanan = "Dine In";
 
-    /** Metadata UI tambahan per pesanan (nama customer & Dine In/Takeaway) tanpa mengubah model backend. */
     private final Map<String, OrderMeta> orderMetaMap = new ConcurrentHashMap<>();
 
-    /** Penghitung penjualan produk untuk section Best Seller dinamis. */
     private final Map<String, Integer> salesCountByProductId = new ConcurrentHashMap<>();
 
-    /** Listener real-time update antrian dari background thread Barista. */
     private final List<Runnable> antrianListeners = new ArrayList<>();
 
-    /** Shared real-time clock Timeline (update tiap 1 detik). */
     private Timeline clockTimeline;
     private final List<BiConsumer<LocalDateTime, String>> clockListeners = new ArrayList<>();
 
@@ -77,10 +69,8 @@ public class AppContext {
     }
 
     public void startServices() {
-        // Mulai 2 thread Barista dari AntrianService
         antrianService.mulaiBarista(this::notifyAntrianUpdated);
 
-        // Mulai jam real-time setiap detik
         clockTimeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> tickClock()));
         clockTimeline.setCycleCount(Timeline.INDEFINITE);
         clockTimeline.play();
@@ -134,8 +124,6 @@ public class AppContext {
         antrianService.shutdown();
     }
 
-    // ==================== AUTH & ROLE ====================
-
     public User getCurrentUser() {
         return currentUser;
     }
@@ -161,8 +149,6 @@ public class AppContext {
         int sp = full.indexOf(' ');
         return sp > 0 ? full.substring(0, sp) : full;
     }
-
-    // ==================== CART & ORDER META ====================
 
     public List<ItemPesanan> getKeranjang() {
         return keranjang;
@@ -205,10 +191,6 @@ public class AppContext {
         return orderMetaMap.getOrDefault(pesananId, new OrderMeta("Pelanggan", "Dine In"));
     }
 
-    /**
-     * Menghitung daftar produk Best Seller secara dinamis dari data penjualan sesi
-     * (jika belum ada transaksi, fallback ke 3 produk teratas yang tersedia dari repository).
-     */
     public List<Produk> getBestSellers(List<Produk> allProduk, int limit) {
         List<Produk> sorted = new ArrayList<>(allProduk);
         if (!salesCountByProductId.isEmpty()) {
@@ -262,8 +244,6 @@ public class AppContext {
         }
         return maxQty;
     }
-
-    // ==================== GETTERS BACKEND ====================
 
     public UserRepository getUserRepository() {
         return userRepository;

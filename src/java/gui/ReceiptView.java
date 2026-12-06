@@ -22,10 +22,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Halaman Penuh Preview Struk (Vertical Scrollable) sesuai desain Figma user.
- * Terintegrasi langsung dengan file struk .txt yang dihasilkan StrukPrinter dan transaksi.csv.
- */
 public class ReceiptView extends BorderPane {
 
     private static final DateTimeFormatter FMT_WAKTU =
@@ -40,13 +36,11 @@ public class ReceiptView extends BorderPane {
     ) {
         setTop(UiComponents.createGlobalHeader(ctx, "", onNavigate, onLogoutClick));
 
-        // Seluruh halaman berada di latar Ocean Blue & bisa di-scroll vertikal
         VBox pageContent = new VBox(20);
         pageContent.setAlignment(Pos.TOP_CENTER);
         pageContent.setPadding(new Insets(28, 32, 48, 32));
         pageContent.setStyle("-fx-background-color: #3A79A6;");
 
-        // Kertas Struk Thermal Cream (#F9F6ED)
         VBox paper = new VBox(12);
         paper.getStyleClass().add("receipt-paper");
         paper.setAlignment(Pos.TOP_CENTER);
@@ -77,7 +71,6 @@ public class ReceiptView extends BorderPane {
                 createDash()
         );
 
-        // Daftar item (jika dari sesi aktif ada List<ItemPesanan>; jika dari Riwayat CSV bisa baca file struk .txt)
         if (!pesanan.getItems().isEmpty()) {
             for (ItemPesanan item : pesanan.getItems()) {
                 VBox blk = new VBox(2);
@@ -107,7 +100,6 @@ public class ReceiptView extends BorderPane {
 
         paper.getChildren().add(createDash());
 
-        // Ringkasan Total
         paper.getChildren().addAll(
                 createTotalRow("Subtotal", UiComponents.formatRupiah(pesanan.getSubtotal()), false, "#0F172A"),
                 createTotalRow("Diskon Member", pesanan.getDiskon() > 0 ? "- " + UiComponents.formatRupiah(pesanan.getDiskon()) : "Rp 0", false, "#15803D"),
@@ -125,7 +117,6 @@ public class ReceiptView extends BorderPane {
 
         paper.getChildren().add(createDash());
 
-        // Barcode dekoratif
         HBox barcode = createBarcode();
         Label fileSaved = new Label("Tersimpan: struk/STRUK-" + pesanan.getId() + ".txt  |  data/transaksi.csv");
         fileSaved.getStyleClass().add("caption-micro");
@@ -135,7 +126,6 @@ public class ReceiptView extends BorderPane {
 
         paper.getChildren().addAll(barcode, thanks, fileSaved);
 
-        // Tombol aksi di bawah struk
         HBox actions = new HBox(12);
         actions.setAlignment(Pos.CENTER);
         actions.setMaxWidth(520);

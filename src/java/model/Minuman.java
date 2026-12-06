@@ -2,7 +2,6 @@ package model;
 
 import java.util.Locale;
 
-/** Produk minuman dengan pilihan ukuran Regular atau Large. */
 public class Minuman extends Produk {
     public static final String VARIAN_REGULAR = "Regular";
     public static final String VARIAN_LARGE = "Large";
@@ -12,7 +11,6 @@ public class Minuman extends Produk {
         super(id, nama, hargaDasar, kategori, stok);
     }
 
-    /** Harga satuan minuman berdasarkan ukuran yang dipilih. */
     @Override
     public double hitungHargaAkhir(String varian) {
         if (varian == null || varian.isBlank()) {

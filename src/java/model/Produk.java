@@ -1,11 +1,5 @@
 package model;
 
-/**
-* Kelas induk abstrak untuk seluruh menu kafe.
-*
-* Harga yang dikembalikan oleh hitungHargaAkhir(String) adalah harga satuan setelah varian diterapkan.
-* Perkalian dengan jumlah pesanan dilakukan oleh ItemPesanan, bukan oleh kelas Produk.
-*/
 public abstract class Produk {
     private final String id;
     private String nama;
@@ -21,13 +15,6 @@ public abstract class Produk {
         this.stok = validasiStok(stok);
     }
 
-    /**
-    * Menghitung harga satuan setelah varian produk diterapkan.
-    * Implementasi berbeda untuk Minuman dan Makanan (polymorphism).
-    *
-    * @param varian varian yang dipilih pelanggan
-    * @return harga satuan akhir
-    */
     public abstract double hitungHargaAkhir(String varian);
 
     public String getId() {
@@ -66,12 +53,6 @@ public abstract class Produk {
         this.stok = validasiStok(stok);
     }
 
-    /**
-    * Mengurangi stok secara atomik.
-    *
-    * @param jumlah jumlah produk yang akan dikurangi
-    * @return true jika stok berhasil dikurangi; false jika stok tidak cukup
-    */
     public synchronized boolean kurangiStok(int jumlah) {
         if (jumlah <= 0) {
             throw new IllegalArgumentException("Jumlah pengurangan stok harus lebih dari 0.");
@@ -86,7 +67,6 @@ public abstract class Produk {
         return true;
     }
 
-    /** Menambah stok, misalnya setelah pengelolaan menu atau restock. */
     public synchronized void tambahStok(int jumlah) {
         if (jumlah <= 0) {
             throw new IllegalArgumentException("Jumlah penambahan stok harus lebih dari 0.");
@@ -100,7 +80,6 @@ public abstract class Produk {
         }
 
         String hasil = nilai.trim();
-        // menu.csv menggunakan koma sebagai pemisah kolom.
         if (hasil.contains(",") || hasil.contains("\n") || hasil.contains("\r")) {
             throw new IllegalArgumentException(
                     namaField + " tidak boleh mengandung koma atau karakter baris baru."

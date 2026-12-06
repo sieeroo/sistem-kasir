@@ -18,17 +18,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-/**
- * Halaman Kelola Menu & Stok Produk (Khusus Admin).
- * Terhubung langsung dengan ProdukRepository (tambah, edit, kontrol cepat stok +/-, hapus).
- */
 public class KelolaMenuView extends BorderPane {
 
     private final Stage stage;
     private final AppContext ctx;
 
     private String searchQuery = "";
-    private String selectedFilter = "Semua"; // Semua | Coffee | Non-Coffee | Pastry & Snack | Main Course | Dessert | Menipis
+    private String selectedFilter = "Semua";
     private VBox tableRowsBox;
     private HBox filterBar;
 
@@ -42,7 +38,6 @@ public class KelolaMenuView extends BorderPane {
         body.setPadding(new Insets(18, 24, 20, 24));
         body.setStyle("-fx-background-color: #F4F7FA;");
 
-        // Page Header + Tombol "+ Tambah Produk Baru"
         HBox topRow = new HBox(12);
         topRow.setAlignment(Pos.CENTER_LEFT);
         Label title = new Label("Kelola Menu & Stok Produk");
@@ -54,7 +49,6 @@ public class KelolaMenuView extends BorderPane {
 
         topRow.getChildren().addAll(title, UiComponents.createSpacer(), addBtn);
 
-        // Search & Filter Bar
         filterBar = new HBox(10);
         filterBar.setAlignment(Pos.CENTER_LEFT);
 
@@ -72,7 +66,6 @@ public class KelolaMenuView extends BorderPane {
         chipsWrap.setAlignment(Pos.CENTER_LEFT);
         filterBar.getChildren().addAll(searchField, chipsWrap);
 
-        // Clean White Data Table Container
         VBox tableCard = new VBox(0);
         tableCard.getStyleClass().add("surface-card");
         VBox.setVgrow(tableCard, Priority.ALWAYS);
@@ -189,7 +182,6 @@ public class KelolaMenuView extends BorderPane {
         row.getStyleClass().add(warn ? "table-data-row-warn" : "table-data-row");
         row.setAlignment(Pos.CENTER_LEFT);
 
-        // Col 1: Produk & SKU
         VBox col1 = new VBox(2);
         col1.setMinWidth(310);
         col1.setPrefWidth(310);
@@ -199,19 +191,16 @@ public class KelolaMenuView extends BorderPane {
         sku.getStyleClass().add("caption-micro");
         col1.getChildren().addAll(nm, sku);
 
-        // Col 2: Kategori
         Label col2 = new Label(UiComponents.mapCategoryGroup(p.getKategori()));
         col2.setStyle("-fx-font-size: 13px; -fx-text-fill: #475569;");
         col2.setMinWidth(150);
         col2.setPrefWidth(150);
 
-        // Col 3: Harga
         Label col3 = new Label(UiComponents.formatRupiah(p.getHargaDasar()));
         col3.getStyleClass().add("price-text");
         col3.setMinWidth(130);
         col3.setPrefWidth(130);
 
-        // Col 4: Kontrol Stok Cepat (- / +)
         HBox col4Wrap = new HBox();
         col4Wrap.setMinWidth(180);
         col4Wrap.setPrefWidth(180);
@@ -250,7 +239,6 @@ public class KelolaMenuView extends BorderPane {
         stepper.getChildren().addAll(minBtn, stLbl, plsBtn);
         col4Wrap.getChildren().add(stepper);
 
-        // Col 5: Status
         HBox col5 = new HBox();
         col5.setMinWidth(150);
         col5.setPrefWidth(150);
@@ -261,7 +249,6 @@ public class KelolaMenuView extends BorderPane {
                 : UiComponents.createBadge("Stok Aman", "badge-success"));
         col5.getChildren().add(badge);
 
-        // Col 6: Aksi (Edit & Hapus)
         HBox col6 = new HBox(8);
         col6.setMinWidth(190);
         col6.setPrefWidth(190);

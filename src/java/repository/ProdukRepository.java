@@ -19,7 +19,7 @@ public class ProdukRepository implements Repository<Produk> {
         List<Produk> daftarProduk = new ArrayList<>();
         try {
             List<String> barisList = FileHelper.bacaBaris(FILE_PATH);
-            for (int i = 1; i < barisList.size(); i++) { // skip header
+            for (int i = 1; i < barisList.size(); i++) { 
                 String[] kolom = barisList.get(i).split(",");
                 if (kolom.length < 6) continue;
 
@@ -49,13 +49,13 @@ public class ProdukRepository implements Repository<Produk> {
 
         for (int i = 0; i < semua.size(); i++) {
             if (semua.get(i).getId().equals(item.getId())) {
-                semua.set(i, item); // update jika ID sudah ada
+                semua.set(i, item);
                 ditemukan = true;
                 break;
             }
         }
         if (!ditemukan) {
-            semua.add(item); // tambah baru
+            semua.add(item); 
         }
         simpanSemua(semua);
     }

@@ -29,12 +29,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Modal Konfirmasi Order & Pembayaran sesuai desain Figma yang telah dirapikan.
- * - Menggunakan DiskonMember (10%) / TanpaDiskon dari package discount.
- * - Menggunakan Tunai / Qris dari package payment + adapter Debit implementing Pembayaran (tanpa ubah backend).
- * - Rumus perhitungan identik dengan KasirService: total = subtotal + pb1 (10% subtotal) - diskon.
- */
 public final class PaymentDialog {
 
     private PaymentDialog() {}
@@ -64,7 +58,6 @@ public final class PaymentDialog {
 
         String custDisplay = ctx.getDraftNamaCustomer().isBlank() ? "Pelanggan" : ctx.getDraftNamaCustomer().trim();
 
-        // Header
         HBox header = new HBox(12);
         header.getStyleClass().add("modal-header");
         header.setAlignment(Pos.CENTER_LEFT);
@@ -82,11 +75,9 @@ public final class PaymentDialog {
         closeBtn.setOnAction(e -> dialog.close());
         header.getChildren().addAll(titleStack, UiComponents.createSpacer(), closeBtn);
 
-        // Two-Column Body
         HBox cols = new HBox(22);
         cols.setPadding(new Insets(20, 22, 22, 22));
 
-        // ==================== LEFT COLUMN: ITEM SUMMARY + MEMBER + TOTAL ====================
         VBox leftCol = new VBox(12);
         HBox.setHgrow(leftCol, Priority.ALWAYS);
 
@@ -117,7 +108,6 @@ public final class PaymentDialog {
         itemsScroll.setPrefHeight(185);
         itemsScroll.setMaxHeight(200);
 
-        // Kode Member (DiskonMember 10%)
         HBox memberRow = new HBox(8);
         memberRow.setAlignment(Pos.CENTER_LEFT);
         TextField memberField = new TextField();
@@ -136,7 +126,6 @@ public final class PaymentDialog {
         memberStatusLbl.setManaged(false);
         memberStatusLbl.setMaxWidth(Double.MAX_VALUE);
 
-        // Totals Summary Box
         VBox totalsBox = new VBox(7);
         totalsBox.getStyleClass().add("summary-box");
 
@@ -158,7 +147,6 @@ public final class PaymentDialog {
 
         leftCol.getChildren().addAll(itemsScroll, memberRow, memberStatusLbl, totalsBox);
 
-        // ==================== RIGHT COLUMN: METODE PEMBAYARAN ====================
         VBox rightCol = new VBox(14);
         rightCol.setPrefWidth(360);
         rightCol.setMinWidth(360);
@@ -178,7 +166,6 @@ public final class PaymentDialog {
         }
         methodTabs.getChildren().addAll(cashTab, qrisTab, debitTab);
 
-        // Cash input section
         VBox cashSection = new VBox(8);
         cashSection.setPadding(new Insets(14));
         cashSection.setStyle("-fx-background-color: #F4F7FA; -fx-border-color: #D6DFE8; -fx-border-radius: 12; -fx-background-radius: 12;");
@@ -198,7 +185,6 @@ public final class PaymentDialog {
         nominalWrap.getChildren().addAll(rpPrefix, cashField);
         cashSection.getChildren().addAll(cashLbl, nominalWrap);
 
-        // Non-cash info box (QRIS / DEBIT)
         VBox nonCashInfo = new VBox(4);
         nonCashInfo.setPadding(new Insets(14));
         nonCashInfo.setStyle("-fx-background-color: #F0F7FC; -fx-border-color: #D6DFE8; -fx-border-radius: 12; -fx-background-radius: 12;");
@@ -211,7 +197,6 @@ public final class PaymentDialog {
         nonCashInfo.setVisible(false);
         nonCashInfo.setManaged(false);
 
-        // Kembalian Box
         HBox changeBox = new HBox(8);
         changeBox.getStyleClass().add("change-box");
         changeBox.setAlignment(Pos.CENTER_LEFT);
@@ -221,7 +206,6 @@ public final class PaymentDialog {
         changeValLbl.setStyle("-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #15803D;");
         changeBox.getChildren().addAll(changeTitle, UiComponents.createSpacer(), changeValLbl);
 
-        // Error Banner (UangKurangException / StokHabisException)
         Label payErrLbl = new Label();
         payErrLbl.getStyleClass().add("error-text");
         payErrLbl.setWrapText(true);
@@ -235,7 +219,6 @@ public final class PaymentDialog {
         confirmBtn.setMaxWidth(Double.MAX_VALUE);
         confirmBtn.setPrefHeight(46);
 
-        // Helper kalkulasi grand total & kembalian
         Runnable updateTotalsAndChange = () -> {
             double disc = activeDiskon.get().hitungDiskon(finalSubtotal);
             double grand = Math.round((finalSubtotal + finalPb1 - disc) * 100.0) / 100.0;
@@ -406,10 +389,6 @@ public final class PaymentDialog {
         }
     }
 
-    /**
-     * Adapter metode pembayaran DEBIT di layer GUI (implementasi interface Pembayaran)
-     * agar tidak mengubah package backend payment/.
-     */
     private static class DebitPembayaran implements Pembayaran {
         @Override
         public boolean bayar(double total, double uang) throws UangKurangException {
