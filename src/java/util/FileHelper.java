@@ -51,6 +51,14 @@ public class FileHelper {
         }
     }
 
+    public static List<String> bacaBaris(String path) throws IOException {
+        return bacaFile(path);
+    }
+
+    public static void tulisSemuaBaris(String path, List<String> barisList) throws IOException {
+        tulisFile(path, barisList);
+    }
+
     public static void tulisTeks(String path, String konten) throws IOException {
         cekFolder(path);
         try (BufferedWriter writer = new BufferedWriter(

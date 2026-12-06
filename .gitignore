@@ -1,0 +1,29 @@
+# Hasil build Maven
+target/
+build/
+out/
+
+# File hasil kompilasi Java
+*.class
+
+# Folder dan pengaturan IDE
+.vscode/
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# File sementara dan log
+*.log
+*.tmp
+*.bak
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Struk hasil pengujian (struk asli tidak ikut di-commit)
+struk/*.txt
+!struk/.gitkeep

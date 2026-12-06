@@ -1,4 +1,4 @@
-package java.service;
+package service;
 
 import javafx.application.Platform;
 import model.Pesanan;
