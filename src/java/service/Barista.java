@@ -22,17 +22,14 @@ public class Barista implements Runnable {
     public void run() {
         try {
             while (!Thread.currentThread().isInterrupted()) {
-                Pesanan pesanan = antrian.take(); // menunggu jika antrian kosong
+                Pesanan pesanan = antrian.take();
 
-                // Tahap 1: DIPROSES
                 pesanan.setStatus(StatusPesanan.DIPROSES);
                 kirimUpdateUI();
                 System.out.println("[" + namaBarista + "] Memproses pesanan: " + pesanan.getId());
 
-                // Simulasi waktu pembuatan pesanan (3 detik)
                 Thread.sleep(3000);
 
-                // Tahap 2: SELESAI
                 pesanan.setStatus(StatusPesanan.SELESAI);
                 kirimUpdateUI();
                 System.out.println("[" + namaBarista + "] Selesai memproses pesanan: " + pesanan.getId());

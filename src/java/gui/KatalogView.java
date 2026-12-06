@@ -355,7 +355,7 @@ public class KatalogView extends BorderPane {
         } else if (isBestSeller) {
             statusBadge = UiComponents.createBadge("Best Seller", "badge-primary");
         } else {
-            statusBadge = UiComponents.createBadge("Aman", "badge-success");
+            statusBadge = UiComponents.createBadge("Tersedia", "badge-success");
         }
 
         topRow.getChildren().addAll(catLbl, UiComponents.createSpacer(), statusBadge);
