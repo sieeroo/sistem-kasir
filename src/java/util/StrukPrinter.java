@@ -29,7 +29,7 @@ public class StrukPrinter {
         for (ItemPesanan item : pesanan.getDaftarItem()) {
             sb.append(String.format("%s (%s)\n",
                     item.getProduk().getNama(), item.getVarian()));
-            sb.append(String.format("  %dx  Rp %,.0f\n",
+            sb.append(String.format("  %dx                          Rp %,.0f\n",
                     item.getJumlah(), item.getSubtotal()));
             if (item.getCatatan() != null && !item.getCatatan().isEmpty()) {
                 sb.append(String.format("  Catatan: %s\n", item.getCatatan()));
@@ -42,6 +42,7 @@ public class StrukPrinter {
         sb.append(String.format("Diskon       : Rp %,.0f\n", pesanan.getDiskon()));
         sb.append(String.format("Total        : Rp %,.0f\n", pesanan.getTotal()));
         sb.append(String.format("Metode Bayar : %s\n", pesanan.getMetodeBayar()));
+        sb.append("----------------------------------------\n");
         sb.append("                                        \n");
         sb.append("Wi-Fi: biru123caffe\n");
         sb.append("Pass : pesandulukak\n");
