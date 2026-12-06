@@ -1,20 +1,10 @@
 package exception;
 
-/**
-* Custom exception ketika uang pembayaran tidak mencukupi total tagihan pelanggan.
-*/
-
 public class UangKurangException extends Exception {
-    /**
-     * Constructor dengan pesan kesalahan langsung.
-     */
     public UangKurangException(String pesan) {
         super(pesan);
     }
 
-    /**
-    * Constructor berdasarkan total tagihan dan uang yang dibayarkan.
-    */
     public UangKurangException(double totalTagihan, double uangDibayar) {
         super(
             String.format(
