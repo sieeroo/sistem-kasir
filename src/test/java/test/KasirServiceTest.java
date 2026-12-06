@@ -30,13 +30,6 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Pengujian unit untuk proses transaksi pada KasirService.
- *
- * Repository, pencetak struk, dan layanan antrean dibuat sebagai test double
- * agar pengujian tidak mengubah data/menu.csv, data/transaksi.csv, atau
- * menghasilkan file pada folder struk/.
- */
 class KasirServiceTest {
 
     private ProdukRepositoryPalsu produkRepository;
@@ -62,8 +55,6 @@ class KasirServiceTest {
 
     @AfterEach
     void tearDown() {
-        // Tidak ada thread Barista yang dijalankan oleh test double,
-        // tetapi executor milik AntrianService tetap ditutup dengan aman.
         antrianService.shutdown();
     }
 
@@ -203,7 +194,6 @@ class KasirServiceTest {
         assertTrue(daftar.isEmpty(), "Tidak boleh ada data yang disimpan");
     }
 
-    /** Test double ProdukRepository: hanya mencatat pemanggilan save(). */
     private static class ProdukRepositoryPalsu extends ProdukRepository {
         private final List<Produk> produkTersimpan = new ArrayList<>();
 
@@ -213,7 +203,6 @@ class KasirServiceTest {
         }
     }
 
-    /** Test double TransaksiRepository: tidak menulis ke transaksi.csv. */
     private static class TransaksiRepositoryPalsu extends TransaksiRepository {
         private Pesanan pesananTersimpan;
 
@@ -223,7 +212,6 @@ class KasirServiceTest {
         }
     }
 
-    /** Test double StrukPrinter: tidak membuat file struk sungguhan. */
     private static class StrukPrinterPalsu extends StrukPrinter {
         private Pesanan pesananDicetak;
 
@@ -234,7 +222,6 @@ class KasirServiceTest {
         }
     }
 
-    /** Test double AntrianService: tidak menjalankan Barista/JavaFX. */
     private static class AntrianServicePalsu extends AntrianService {
         private Pesanan pesananDitambahkan;
 
