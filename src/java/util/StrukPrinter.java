@@ -17,12 +17,14 @@ public class StrukPrinter {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 
         sb.append("========================================\n");
-        sb.append("         BIRU123 CAFE & EATERY          \n");
+        sb.append("      ♥ BIRU123 CAFFE & EATERY ♥        \n");
+        sb.append("  Jl. Lovely Naturals No. 2, Surakarta  \n");
         sb.append("========================================\n");
         sb.append(String.format("ID Transaksi : %s\n", pesanan.getId()));
         sb.append(String.format("Kasir        : %s\n", pesanan.getNamaKasir()));
         sb.append(String.format("Waktu        : %s\n", pesanan.getWaktu().format(fmt)));
         sb.append("----------------------------------------\n");
+        sb.append("   Item                        Harga\n");
 
         for (ItemPesanan item : pesanan.getDaftarItem()) {
             sb.append(String.format("%s (%s)\n",
@@ -36,12 +38,18 @@ public class StrukPrinter {
 
         sb.append("----------------------------------------\n");
         sb.append(String.format("Subtotal     : Rp %,.0f\n", pesanan.getSubtotal()));
-        sb.append(String.format("PB1 (10%%)    : Rp %,.0f\n", pesanan.getPb1()));
+        sb.append(String.format("PB1 (10%%)   : Rp %,.0f\n", pesanan.getPb1()));
         sb.append(String.format("Diskon       : Rp %,.0f\n", pesanan.getDiskon()));
-        sb.append(String.format("TOTAL        : Rp %,.0f\n", pesanan.getTotal()));
+        sb.append(String.format("Total        : Rp %,.0f\n", pesanan.getTotal()));
         sb.append(String.format("Metode Bayar : %s\n", pesanan.getMetodeBayar()));
+        sb.append("                                        \n");
+        sb.append("Wi-Fi: biru123caffe\n");
+        sb.append("Pass : pesandulukak\n");
+        sb.append("                                        \n");
         sb.append("========================================\n");
         sb.append("      Terima Kasih atas Kunjungan       \n");
+        sb.append("            www.biru123.com             \n");
+        sb.append("             @biru123caffe              \n");
         sb.append("========================================\n");
 
         try {
