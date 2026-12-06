@@ -38,6 +38,13 @@
         <!-- Lokasi source code utama -->
         <sourceDirectory>src/java</sourceDirectory>
 
+        <!-- Lokasi resource UI (CSS, aset) -->
+        <resources>
+            <resource>
+                <directory>src/resources</directory>
+            </resource>
+        </resources>
+
         <!-- Lokasi source code pengujian -->
         <testSourceDirectory>src/test/java</testSourceDirectory>
 
@@ -49,6 +56,16 @@
                 <version>3.13.0</version>
                 <configuration>
                     <release>21</release>
+                </configuration>
+            </plugin>
+
+            <!-- Menjalankan aplikasi JavaFX via mvn javafx:run -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>gui.MainApp</mainClass>
                 </configuration>
             </plugin>
 
