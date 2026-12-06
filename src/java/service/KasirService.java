@@ -1,4 +1,3 @@
-
 package service;
 
 import discount.Diskon;
@@ -30,42 +29,36 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Service utama untuk mengelola proses transaksi kasir.
- *
- * Bertanggung jawab atas:
- * - Validasi transaksi
- * - Perhitungan subtotal, PB1, diskon, dan total
- * - Validasi pembayaran
- * - Pengurangan dan penyimpanan stok
- * - Penyimpanan transaksi
- * - Pencetakan struk
- * - Penambahan pesanan ke antrian barista
- */
+* Service utama untuk mengelola proses transaksi kasir.
+*
+* Bertanggung jawab atas:
+* - Validasi transaksi
+* - Perhitungan subtotal, PB1, diskon, dan total
+* - Validasi pembayaran
+* - Pengurangan dan penyimpanan stok
+* - Penyimpanan transaksi
+* - Pencetakan struk
+* - Penambahan pesanan ke antrian barista
+*/
 public class KasirService {
-
     private static final double PERSENTASE_PB1 = 0.10;
 
     // Mencegah transaksi bersamaan mengubah stok secara
     // tidak konsisten dalam aplikasi yang sama.
     private static final Object KUNCI_STOK = new Object();
-
-    private static final AtomicLong NOMOR_TRANSAKSI =
-            new AtomicLong(0);
-
-    private static final DateTimeFormatter FORMAT_ID =
-            DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
-
+    private static final AtomicLong NOMOR_TRANSAKSI = new AtomicLong(0);
+    private static final DateTimeFormatter FORMAT_ID = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
     private final ProdukRepository produkRepository;
     private final TransaksiRepository transaksiRepository;
     private final StrukPrinter strukPrinter;
     private final AntrianService antrianService;
 
     /**
-     * Constructor dengan dependency injection.
-     *
-     * AntrianService harus merupakan instance yang sama
-     * dengan yang digunakan MainApp untuk menjalankan Barista.
-     */
+    * Constructor dengan dependency injection.
+    *
+    * AntrianService harus merupakan instance yang sama
+    * dengan yang digunakan MainApp untuk menjalankan Barista.
+    */
     public KasirService(
             ProdukRepository produkRepository,
             TransaksiRepository transaksiRepository,
@@ -89,15 +82,15 @@ public class KasirService {
     }
 
     /**
-     * Memproses transaksi pelanggan sampai masuk ke antrian.
-     *
-     * @param namaKasir nama kasir yang melayani transaksi
-     * @param items daftar item pesanan
-     * @param diskon strategi diskon yang digunakan
-     * @param metode metode pembayaran
-     * @param uangDibayar nominal pembayaran pelanggan
-     * @return objek Pesanan yang berhasil dibuat
-     */
+    * Memproses transaksi pelanggan sampai masuk ke antrian.
+    *
+    * @param namaKasir nama kasir yang melayani transaksi
+    * @param items daftar item pesanan
+    * @param diskon strategi diskon yang digunakan
+    * @param metode metode pembayaran
+    * @param uangDibayar nominal pembayaran pelanggan
+    * @return objek Pesanan yang berhasil dibuat
+    */
     public Pesanan buatPesanan(
             String namaKasir,
             List<ItemPesanan> items,
@@ -155,15 +148,13 @@ public class KasirService {
             );
         }
 
-        // Menggabungkan jumlah item yang menggunakan
-        // objek produk yang sama.
+        // Menggabungkan jumlah item yang menggunakan objek produk yang sama.
         Map<Produk, Integer> jumlahPerProduk =
                 kelompokkanProduk(items);
 
         Pesanan pesanan;
 
-        // 6. Validasi stok, pembayaran, dan pengurangan stok
-        // dilakukan dalam satu bagian kritis.
+        // 6. Validasi stok, pembayaran, dan pengurangan stok dilakukan dalam satu bagian kritis.
         synchronized (KUNCI_STOK) {
 
             // Periksa ketersediaan semua produk terlebih dahulu.
@@ -213,7 +204,6 @@ public class KasirService {
                 }
 
             } catch (StokHabisException e) {
-
                 // Kembalikan stok yang sudah sempat dikurangi
                 // apabila terjadi kegagalan pada produk berikutnya.
                 for (int i = produkBerhasilDikurangi.size() - 1;
@@ -269,8 +259,8 @@ public class KasirService {
     }
 
     /**
-     * Memeriksa kelengkapan input transaksi.
-     */
+    * Memeriksa kelengkapan input transaksi.
+    */
     private void validasiInput(
             String namaKasir,
             List<ItemPesanan> items,
@@ -333,59 +323,39 @@ public class KasirService {
     }
 
     /**
-     * Mengelompokkan jumlah pesanan berdasarkan objek produk.
-     *
-     * Berguna ketika produk yang sama muncul dalam
-     * lebih dari satu baris keranjang.
-     */
-    private Map<Produk, Integer> kelompokkanProduk(
-            List<ItemPesanan> items) {
-
-        Map<Produk, Integer> hasil =
-                new LinkedHashMap<>();
+    * Mengelompokkan jumlah pesanan berdasarkan objek produk.
+    *
+    * Berguna ketika produk yang sama muncul dalam
+    * lebih dari satu baris keranjang.
+    */
+    private Map<Produk, Integer> kelompokkanProduk(List<ItemPesanan> items) {
+        Map<Produk, Integer> hasil = new LinkedHashMap<>();
 
         try {
             for (ItemPesanan item : items) {
-
                 Produk produk = item.getProduk();
-
-                int jumlahSebelumnya =
-                        hasil.getOrDefault(produk, 0);
-
-                int jumlahBaru = Math.addExact(
-                    jumlahSebelumnya,
-                    item.getJumlah()
-                );
+                int jumlahSebelumnya = hasil.getOrDefault(produk, 0);
+                int jumlahBaru = Math.addExact(jumlahSebelumnya, item.getJumlah());
 
                 hasil.put(produk, jumlahBaru);
             }
 
         } catch (ArithmeticException e) {
-
-            throw new DataTidakValidException(
-                "Jumlah total pesanan terlalu besar.",
-                e
-            );
+            throw new DataTidakValidException("Jumlah total pesanan terlalu besar.", e);
         }
 
         return hasil;
     }
 
     /**
-     * Memeriksa stok seluruh produk sebelum dikurangi.
-     */
-    private void validasiStok(
-            Map<Produk, Integer> jumlahPerProduk)
-            throws StokHabisException {
-
-        for (Map.Entry<Produk, Integer> entry
-                : jumlahPerProduk.entrySet()) {
-
+    * Memeriksa stok seluruh produk sebelum dikurangi.
+    */
+    private void validasiStok(Map<Produk, Integer> jumlahPerProduk) throws StokHabisException {
+        for (Map.Entry<Produk, Integer> entry : jumlahPerProduk.entrySet()) {
             Produk produk = entry.getKey();
             int jumlahDiminta = entry.getValue();
 
             if (produk.getStok() < jumlahDiminta) {
-
                 throw new StokHabisException(
                     produk.getNama(),
                     produk.getStok(),
@@ -396,21 +366,17 @@ public class KasirService {
     }
 
     /**
-     * Membuat ID transaksi yang unik dalam proses aplikasi.
-     */
+    * Membuat ID transaksi yang unik dalam proses aplikasi.
+    */
     private String buatIdPesanan(LocalDateTime waktu) {
-
         long nomor = NOMOR_TRANSAKSI.incrementAndGet();
 
-        return "TRX-" +
-                waktu.format(FORMAT_ID) +
-                "-" +
-                nomor;
+        return "TRX-" + waktu.format(FORMAT_ID) + "-" + nomor;
     }
 
     /**
-     * Pembulatan nominal sampai dua angka desimal.
-     */
+    * Pembulatan nominal sampai dua angka desimal.
+    */
     private double pembulatan(double nilai) {
         return Math.round(nilai * 100.0) / 100.0;
     }

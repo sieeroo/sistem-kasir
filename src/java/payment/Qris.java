@@ -1,31 +1,26 @@
-
 package payment;
 
 import exception.UangKurangException;
 
 /**
- * Implementasi pembayaran menggunakan QRIS.
- *
- * Pembayaran QRIS disimulasikan berhasil apabila
- * nominal yang dibayarkan sama dengan total tagihan.
- * Metode ini tidak menghasilkan kembalian.
- */
+* Implementasi pembayaran menggunakan QRIS.
+*
+* Pembayaran QRIS disimulasikan berhasil apabila nominal yang dibayarkan sama dengan total tagihan.
+* Metode ini tidak menghasilkan kembalian.
+*/
 public class Qris implements Pembayaran {
-
     private static final double KEMBALIAN = 0.0;
 
     /**
-     * Memproses pembayaran QRIS.
-     *
-     * @param total total tagihan pelanggan
-     * @param uang nominal pembayaran QRIS
-     * @return true jika pembayaran berhasil
-     * @throws UangKurangException jika pembayaran kurang
-     */
+    * Memproses pembayaran QRIS.
+    *
+    * @param total total tagihan pelanggan
+    * @param uang nominal pembayaran QRIS
+    * @return true jika pembayaran berhasil
+    * @throws UangKurangException jika pembayaran kurang
+    */
     @Override
-    public boolean bayar(double total, double uang)
-            throws UangKurangException {
-
+    public boolean bayar(double total, double uang) throws UangKurangException {
         if (!Double.isFinite(total) || total < 0) {
             throw new IllegalArgumentException(
                 "Total pembayaran tidak valid."
@@ -55,20 +50,19 @@ public class Qris implements Pembayaran {
                 "total tagihan dan tidak menghasilkan kembalian."
             );
         }
-
         return true;
     }
 
     /**
-     * QRIS tidak menghasilkan kembalian.
-     */
+    * QRIS tidak menghasilkan kembalian.
+    */
     public double getKembalian() {
         return KEMBALIAN;
     }
 
     /**
-     * Nama metode pembayaran.
-     */
+    * Nama metode pembayaran.
+    */
     @Override
     public String getNama() {
         return "QRIS";

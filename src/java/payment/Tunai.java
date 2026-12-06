@@ -1,4 +1,3 @@
-
 package payment;
 
 import exception.UangKurangException;
@@ -6,12 +5,11 @@ import exception.UangKurangException;
 import java.util.Locale;
 
 /**
- * Implementasi pembayaran secara tunai.
- *
- * Memvalidasi kecukupan uang dan menghitung kembalian.
- */
+* Implementasi pembayaran secara tunai.
+*
+* Memvalidasi kecukupan uang dan menghitung kembalian.
+*/
 public class Tunai implements Pembayaran {
-
     private double kembalian;
 
     /**
@@ -22,17 +20,15 @@ public class Tunai implements Pembayaran {
     }
 
     /**
-     * Memproses pembayaran tunai.
-     *
-     * @param total total tagihan
-     * @param uang uang yang diberikan pelanggan
-     * @return true jika pembayaran berhasil
-     * @throws UangKurangException jika uang kurang
-     */
+    * Memproses pembayaran tunai.
+    *
+    * @param total total tagihan
+    * @param uang uang yang diberikan pelanggan
+    * @return true jika pembayaran berhasil
+    * @throws UangKurangException jika uang kurang
+    */
     @Override
-    public boolean bayar(double total, double uang)
-            throws UangKurangException {
-
+    public boolean bayar(double total, double uang) throws UangKurangException {
         // Reset kembalian sebelum memproses transaksi baru.
         this.kembalian = 0.0;
 
@@ -49,7 +45,6 @@ public class Tunai implements Pembayaran {
         }
 
         if (uang < total) {
-
             throw new UangKurangException(
                 String.format(
                     Locale.US,
@@ -71,15 +66,15 @@ public class Tunai implements Pembayaran {
     }
 
     /**
-     * Mengambil nominal kembalian.
-     */
+    * Mengambil nominal kembalian.
+    */
     public double getKembalian() {
         return kembalian;
     }
 
     /**
-     * Nama metode pembayaran.
-     */
+    * Nama metode pembayaran.
+    */
     @Override
     public String getNama() {
         return "Tunai";

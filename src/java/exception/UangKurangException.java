@@ -1,12 +1,10 @@
-
 package exception;
 
 /**
- * Custom exception ketika uang pembayaran
- * tidak mencukupi total tagihan pelanggan.
- */
-public class UangKurangException extends Exception {
+* Custom exception ketika uang pembayaran tidak mencukupi total tagihan pelanggan.
+*/
 
+public class UangKurangException extends Exception {
     /**
      * Constructor dengan pesan kesalahan langsung.
      */
@@ -15,13 +13,9 @@ public class UangKurangException extends Exception {
     }
 
     /**
-     * Constructor berdasarkan total tagihan
-     * dan uang yang dibayarkan.
-     */
-    public UangKurangException(
-            double totalTagihan,
-            double uangDibayar) {
-
+    * Constructor berdasarkan total tagihan dan uang yang dibayarkan.
+    */
+    public UangKurangException(double totalTagihan, double uangDibayar) {
         super(
             String.format(
                 java.util.Locale.forLanguageTag("id-ID"),

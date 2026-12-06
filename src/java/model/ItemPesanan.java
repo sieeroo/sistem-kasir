@@ -1,14 +1,11 @@
-
 package model;
 
 /**
- * Merepresentasikan satu baris item dalam keranjang pesanan.
- *
- * Setiap item memiliki produk, varian, jumlah, catatan,
- * harga satuan, dan subtotal.
- */
+* Merepresentasikan satu baris item dalam keranjang pesanan.
+*
+* Setiap item memiliki produk, varian, jumlah, catatan, harga satuan, dan subtotal.
+*/
 public class ItemPesanan {
-
     private final Produk produk;
     private final String varian;
     private final int jumlah;
@@ -17,19 +14,14 @@ public class ItemPesanan {
     private final double subtotal;
 
     /**
-     * Constructor utama ItemPesanan.
-     *
-     * @param produk produk yang dipilih
-     * @param varian ukuran atau porsi produk
-     * @param jumlah jumlah produk yang dipesan
-     * @param catatan catatan khusus pelanggan
-     */
-    public ItemPesanan(
-            Produk produk,
-            String varian,
-            int jumlah,
-            String catatan) {
-
+    * Constructor utama ItemPesanan.
+    *
+    * @param produk produk yang dipilih
+    * @param varian ukuran atau porsi produk
+    * @param jumlah jumlah produk yang dipesan
+    * @param catatan catatan khusus pelanggan
+    */
+    public ItemPesanan(Produk produk, String varian, int jumlah, String catatan) {
         if (produk == null) {
             throw new IllegalArgumentException(
                 "Produk tidak boleh kosong."
@@ -71,13 +63,9 @@ public class ItemPesanan {
     }
 
     /**
-     * Constructor alternatif tanpa catatan khusus.
-     */
-    public ItemPesanan(
-            Produk produk,
-            String varian,
-            int jumlah) {
-
+    * Constructor alternatif tanpa catatan khusus.
+    */
+    public ItemPesanan(Produk produk, String varian, int jumlah) {
         this(produk, varian, jumlah, "");
     }
 
@@ -94,8 +82,8 @@ public class ItemPesanan {
     }
 
     /**
-     * Alias untuk mendukung penggunaan istilah qty.
-     */
+    * Alias untuk mendukung penggunaan istilah qty.
+    */
     public int getQty() {
         return jumlah;
     }
@@ -113,10 +101,9 @@ public class ItemPesanan {
     }
 
     /**
-     * Validasi catatan umum.
-     */
+    * Validasi catatan umum.
+    */
     private String validasiCatatan(String catatan) {
-
         if (catatan == null) {
             return "";
         }
@@ -130,20 +117,18 @@ public class ItemPesanan {
                 "Catatan maksimal 150 karakter."
             );
         }
-
         return hasil;
     }
 
     /**
-     * Membulatkan nominal sampai dua angka desimal.
-     */
+    * Membulatkan nominal sampai dua angka desimal.
+    */
     private static double pembulatan(double nilai) {
         return Math.round(nilai * 100.0) / 100.0;
     }
 
     @Override
     public String toString() {
-
         return String.format(
             "%s (%s) x%d = Rp%.0f",
             produk.getNama(),

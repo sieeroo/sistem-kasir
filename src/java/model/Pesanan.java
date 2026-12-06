@@ -1,4 +1,3 @@
-
 package model;
 
 import java.time.LocalDateTime;
@@ -7,22 +6,19 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Menyimpan seluruh informasi transaksi pelanggan.
- *
- * Satu Pesanan dapat memiliki banyak ItemPesanan.
- */
+* Menyimpan seluruh informasi transaksi pelanggan.
+*
+* Satu Pesanan dapat memiliki banyak ItemPesanan.
+*/
 public class Pesanan {
-
     private final String id;
     private final String namaKasir;
     private final LocalDateTime waktu;
     private final List<ItemPesanan> items;
-
     private final double subtotal;
     private final double pb1;
     private final double diskon;
     private final double total;
-
     private final String metodeBayar;
     private final double uangDibayar;
     private final double kembalian;
@@ -31,8 +27,8 @@ public class Pesanan {
     private volatile StatusPesanan status;
 
     /**
-     * Constructor utama dengan informasi pembayaran lengkap.
-     */
+    * Constructor utama dengan informasi pembayaran lengkap.
+    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -45,7 +41,6 @@ public class Pesanan {
             String metodeBayar,
             double uangDibayar,
             double kembalian) {
-
         this.id = validasiTeks(id, "ID pesanan");
         this.namaKasir = validasiTeks(
             namaKasir, "Nama kasir"
@@ -108,9 +103,8 @@ public class Pesanan {
     }
 
     /**
-     * Constructor alternatif dengan waktu otomatis
-     * dan pembayaran dianggap pas.
-     */
+    * Constructor alternatif dengan waktu otomatis dan pembayaran dianggap pas.
+    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -120,7 +114,6 @@ public class Pesanan {
             double diskon,
             double total,
             String metodeBayar) {
-
         this(
             id,
             namaKasir,
@@ -137,8 +130,8 @@ public class Pesanan {
     }
 
     /**
-     * Constructor alternatif dengan waktu yang ditentukan.
-     */
+    * Constructor alternatif dengan waktu yang ditentukan.
+    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -149,7 +142,6 @@ public class Pesanan {
             double diskon,
             double total,
             String metodeBayar) {
-
         this(
             id,
             namaKasir,
@@ -166,11 +158,10 @@ public class Pesanan {
     }
 
     /**
-     * Constructor khusus untuk memuat riwayat transaksi
-     * dari TransaksiRepository.
-     *
-     * Status pesanan diperoleh dari data CSV.
-     */
+    * Constructor khusus untuk memuat riwayat transaksi dari TransaksiRepository.
+    *
+    * Status pesanan diperoleh dari data CSV.
+    */
     public Pesanan(
             String id,
             String namaKasir,
@@ -182,7 +173,6 @@ public class Pesanan {
             double total,
             String metodeBayar,
             StatusPesanan status) {
-
         this(
             id,
             namaKasir,
@@ -267,11 +257,10 @@ public class Pesanan {
     }
 
     /**
-     * Mengubah status pesanan.
-     * Dipanggil oleh Barista saat memproses antrian.
-     */
+    * Mengubah status pesanan.
+    * Dipanggil oleh Barista saat memproses antrian.
+    */
     public void setStatus(StatusPesanan status) {
-
         if (status == null) {
             throw new IllegalArgumentException(
                 "Status pesanan tidak boleh kosong."
@@ -281,34 +270,27 @@ public class Pesanan {
         this.status = status;
     }
 
-    private static String validasiTeks(
-            String nilai, String namaField) {
-
+    private static String validasiTeks(String nilai, String namaField) {
         if (nilai == null || nilai.isBlank()) {
             throw new IllegalArgumentException(
                 namaField + " tidak boleh kosong."
             );
         }
-
         return nilai.trim();
     }
 
-    private static double validasiNominal(
-            double nilai, String namaField) {
-
+    private static double validasiNominal(double nilai, String namaField) {
         if (!Double.isFinite(nilai) || nilai < 0) {
             throw new IllegalArgumentException(
                 namaField + " tidak boleh negatif " +
                 "atau tidak valid."
             );
         }
-
         return Math.round(nilai * 100.0) / 100.0;
     }
 
     @Override
     public String toString() {
-
         return String.format(
             "Pesanan %s | Kasir: %s | Total: Rp%.0f | Status: %s",
             id,

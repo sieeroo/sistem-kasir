@@ -1,22 +1,19 @@
 package model;
 
 /**
- * Kelas induk abstrak untuk seluruh menu kafe.
- *
- * Harga yang dikembalikan oleh hitungHargaAkhir(String) adalah harga satuan
- * setelah varian diterapkan. Perkalian dengan jumlah pesanan dilakukan oleh
- * ItemPesanan, bukan oleh kelas Produk.
- */
+* Kelas induk abstrak untuk seluruh menu kafe.
+*
+* Harga yang dikembalikan oleh hitungHargaAkhir(String) adalah harga satuan setelah varian diterapkan.
+* Perkalian dengan jumlah pesanan dilakukan oleh ItemPesanan, bukan oleh kelas Produk.
+*/
 public abstract class Produk {
-
     private final String id;
     private String nama;
     private double hargaDasar;
     private String kategori;
     private int stok;
 
-    public Produk(String id, String nama, double hargaDasar,
-                  String kategori, int stok) {
+    public Produk(String id, String nama, double hargaDasar, String kategori, int stok) {
         this.id = validasiTeks(id, "ID produk");
         this.nama = validasiTeks(nama, "Nama produk");
         this.hargaDasar = validasiHarga(hargaDasar);
@@ -25,12 +22,12 @@ public abstract class Produk {
     }
 
     /**
-     * Menghitung harga satuan setelah varian produk diterapkan.
-     * Implementasi berbeda untuk Minuman dan Makanan (polymorphism).
-     *
-     * @param varian varian yang dipilih pelanggan
-     * @return harga satuan akhir
-     */
+    * Menghitung harga satuan setelah varian produk diterapkan.
+    * Implementasi berbeda untuk Minuman dan Makanan (polymorphism).
+    *
+    * @param varian varian yang dipilih pelanggan
+    * @return harga satuan akhir
+    */
     public abstract double hitungHargaAkhir(String varian);
 
     public String getId() {
@@ -70,11 +67,11 @@ public abstract class Produk {
     }
 
     /**
-     * Mengurangi stok secara atomik.
-     *
-     * @param jumlah jumlah produk yang akan dikurangi
-     * @return true jika stok berhasil dikurangi; false jika stok tidak cukup
-     */
+    * Mengurangi stok secara atomik.
+    *
+    * @param jumlah jumlah produk yang akan dikurangi
+    * @return true jika stok berhasil dikurangi; false jika stok tidak cukup
+    */
     public synchronized boolean kurangiStok(int jumlah) {
         if (jumlah <= 0) {
             throw new IllegalArgumentException("Jumlah pengurangan stok harus lebih dari 0.");
