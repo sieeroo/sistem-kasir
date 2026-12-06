@@ -26,26 +26,25 @@ Aplikasi kasir desktop berbasis Java dan JavaFX untuk membantu operasional pemes
 ```text
 sistem-kasir/
 ├── data/
-│   ├── menu.csv          # Data katalog menu dan stok
-│   ├── users.csv         # Data akun login kasir/admin
-│   └── transaksi.csv     # Log riwayat transaksi
+│   ├── menu.csv          
+│   ├── users.csv         
+│   └── transaksi.csv     
 ├── src/
 │   ├── java/
-│   │   ├── discount/     # Strategi perhitungan diskon
-│   │   ├── exception/    # Custom exception (stok habis, uang kurang, dll)
-│   │   ├── gui/          # Tampilan antarmuka JavaFX
-│   │   ├── model/        # Entitas data (Produk, Makanan, Minuman, Pesanan/Transaksi, User)
-│   │   ├── payment/      # Metode pembayaran (Tunai & QRIS)
-│   │   ├── repository/   # Baca-tulis data CSV
-│   │   ├── service/      # Logika transaksi dan thread antrean barista
-│   │   ├── util/         # Helper File I/O dan pencetak struk
-│   │   ├── MainApp.java  # Kelas utama JavaFX
-│   │   └── Launcher.java # Entry point untuk menjalankan aplikasi
+│   │   ├── discount/     
+│   │   ├── exception/    
+│   │   ├── gui/          
+│   │   ├── model/        
+│   │   ├── payment/      
+│   │   ├── repository/   
+│   │   ├── service/      
+│   │   └── util/         
 │   ├── resources/
-│   │   └── style.css     # Styling tampilan JavaFX
-│   └── test/             # Pengujian otomatis (JUnit 5)
-├── struk/                # Folder output file struk (.txt)
-├── pom.xml               # Konfigurasi Maven
+│   │   ├── data/
+│   │   └── style.css     
+│   └── test/             
+├── struk/                
+├── pom.xml               
 └── README.md
 ```
 
@@ -73,12 +72,11 @@ mvn clean test
 mvn javafx:run
 ```
 
-
 **3. Build ke Executable JAR**
 ```bash
 mvn clean package
 ```
-File `.jar` hasil build akan tersimpan di dalam folder `sistem-kasir/`.
+File `.jar` hasil build akan tersimpan di dalam folder `target/`.
 
 ## Anggota Kelompok 6
 
