@@ -1,0 +1,17 @@
+L0125062 Rafi Muhammad Farhad
+- Merancang struktur inti model entitas bisnis, hierarki katalog menu, status pesanan, serta kredensial pengguna (Produk.java, Minuman.java, Makanan.java, StatusPesanan.java, ItemPesanan.java, Pesanan.java, User.java).
+- Mengembangkan strategi perhitungan diskon dan mekanisme metode pembayaran Tunai maupun QRIS (Pembayaran.java, Tunai.java, Qris.java, Diskon.java, DiskonMember.java, TanpaDiskon.java).
+- Mengimplementasikan penanganan validasi kesalahan bisnis kustom, logika inti transaksi kasir, serta pengujian unit (StokHabisException.java, UangKurangException.java, DataTidakValidException.java, KasirService.java, KasirServiceTest.java).
+- Menyusun bagian makalah mengenai penjelasan source code pada cakupan Core OOP dan Logika Transaksi, serta mengecek keseluruhan makalah sebelum pengumpulan.
+
+L0125090 Ready Biru Prawira
+- Mengembangkan seluruh halaman utama kasir, pratinjau struk, pemantauan antrian yang mungkin real-time, menu admin, serta kustomisasi dan pembayaran (StandbyView.java, LoginView.java, KatalogView.java, RequestMenuDialog.java, PaymentDialog.java, ReceiptView.java, AntrianView.java, KelolaMenuView.java, RiwayatView.java).
+- Menyusun bagian makalah mengenai Alur Kerja Sistem beserta diagram alirnya, dokumentasi Fitur Utama Aplikasi, serta penjelasan source code pada cakupan Antarmuka JavaFX dan Styling.
+- Merancang arsitektur antarmuka berbasis JavaFX, serta lembar desain css (Launcher.java, MainApp.java, UiComponents.java, style.css).
+- Menyusun pengelola konteks aplikasi terpusat yang mengintegrasikan antarmuka JavaFX dengan layanan logika bisnis, akses data repositori, pembaruan waktu digital, dan sinkronisasi antrian multithreading ke layar (AppContext.java).
+
+L0125143 Rangga Budi Satria
+- Membangun sistem persistensi serta mekanisme baca-tulis data berbasis file CSV (paket repository/, menu.csv, users.csv, transaksi.csv).
+- Menyusun helper File I/O dan fitur pencetakan bukti struk transaksi otomatis (paket util/, folder struk/).
+- Mengimplementasikan simulasi multithreading untuk pemrosesan antrean pesanan barista (AntrianService, Barista).
+- Menyusun format standar laporan makalah, merapikan dokumentasi README.md, serta menulis bagian Bab Pendahuluan, Subbab Penerapan prinsip prinsip PBO, Penjelasan Source Code Penyimpanan File I/O dan Multithreading, serta Bab Penutup.
