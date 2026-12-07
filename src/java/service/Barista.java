@@ -28,7 +28,7 @@ public class Barista implements Runnable {
                 kirimUpdateUI();
                 System.out.println("[" + namaBarista + "] Memproses pesanan: " + pesanan.getId());
 
-                Thread.sleep(3000);
+                Thread.sleep(20000);
 
                 pesanan.setStatus(StatusPesanan.SELESAI);
                 kirimUpdateUI();
